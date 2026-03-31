@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioSync Interactive Mockup</title>
+  <style>
+    :root {
+      --bg: #050202;
+      --phone: #140404;
+      --panel: rgba(46, 10, 8, 0.88);
+      --panel-2: rgba(30, 6, 5, 0.96);
+      --line: rgba(255, 111, 43, 0.55);
+      --line-soft: rgba(255, 111, 43, 0.24);
+      --accent: #ff6a2b;
+      --accent-2: #ff8c3a;
+      --accent-dim: #c84d1b;
+      --text: #fff4ee;
+      --muted: #d59b85;
+      --danger: #d84e22;
+      --warn: #f0a11f;
+      --green: #4caf50;
+      --shadow: 0 18px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255, 111, 43, 0.14);
+      --radius-phone: 52px;
+      --radius-card: 26px;
+      --radius-pill: 16px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(123, 28, 8, 0.35), transparent 24%),
+        radial-gradient(circle at 50% 80%, rgba(123, 28, 8, 0.18), transparent 30%),
+        linear-gradient(180deg, #080202 0%, #030101 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: min(100%, 460px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 9 / 19.5;
+      background:
+        linear-gradient(180deg, rgba(104, 19, 8, 0.18), rgba(18, 4, 4, 0.12)),
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.02) 0 2px, rgba(0,0,0,0.02) 2px 8px),
+        linear-gradient(180deg, #210605 0%, #140404 100%);
+      border: 2px solid rgba(126, 31, 14, 0.85);
+      border-radius: var(--radius-phone);
+      position: relative;
+      box-shadow:
+        0 0 0 2px rgba(38, 5, 4, 0.95) inset,
+        0 35px 100px rgba(0,0,0,.65),
+        0 0 50px rgba(255, 94, 0, .06);
+      overflow: hidden;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 124, 46, 0.03), transparent 18%, transparent 82%, rgba(255, 124, 46, 0.03));
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .notch {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 26px;
+      border-radius: 999px;
+      background: #060202;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.02);
+      z-index: 4;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      padding: 56px 18px 22px;
+      overflow: hidden;
+    }
+
+    .scroll {
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 12px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,106,43,.55) transparent;
+      scroll-behavior: smooth;
+    }
+
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-thumb {
+      background: rgba(255,106,43,.5);
+      border-radius: 999px;
+    }
+    .scroll::-webkit-scrollbar-track { background: transparent; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .network {
+      font-size: 13px;
+      letter-spacing: .02em;
+      color: var(--muted);
+      opacity: .95;
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1;
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn, .avatar, .search-btn, .action-btn, .metric, .card, .chip, .tab {
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      border-radius: 50%;
+    }
+
+    .icon-btn:hover, .avatar:hover, .metric:hover, .card:hover, .action-btn:hover, .search-btn:hover, .tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ff7b3b 0%, #f95d18 100%);
+      color: #2a0805;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 10px 24px rgba(255, 111, 43, .12);
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(40,8,7,.9), rgba(30,6,5,.95));
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .search input::placeholder { color: var(--muted); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .metric {
+      min-height: 108px;
+      padding: 16px 12px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--line);
+      background: linear-gradient(180deg, rgba(41,8,7,.88), rgba(26,6,5,.96));
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .metric .num {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 2px 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      white-space: nowrap;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      background: rgba(45, 10, 8, 0.55);
+    }
+
+    .tab.active {
+      color: #2a0905;
+      background: linear-gradient(180deg, #ff913d, #ff6a2b);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 10px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(42,8,7,.9), rgba(25,6,5,.98));
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 16px 16px 14px;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .initials {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #e4602e, #c54517);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      background: rgba(255,255,255,.015);
+    }
+
+    .chip.milestone {
+      background: linear-gradient(180deg, #ffbb46, #ee9321);
+      color: #2c1203;
+      border-color: transparent;
+    }
+
+    .chip.overdue {
+      background: linear-gradient(180deg, #d95b25, #b53c12);
+      color: #ffe6dc;
+      border-color: transparent;
+    }
+
+    .due {
+      margin-left: auto;
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .progress {
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(14, 3, 3, 0.75);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      width: var(--value, 50%);
+      background: linear-gradient(90deg, #ff883d 0%, #ff6a2b 100%);
+      box-shadow: 0 0 14px rgba(255, 112, 47, 0.2);
+    }
+
+    .progress-label {
+      margin-top: 8px;
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      color: #f3cdc0;
+      font-size: 14px;
+    }
+
+    .task-item input {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid var(--line);
+      background: rgba(0,0,0,.25);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .task-item input:checked {
+      background: linear-gradient(180deg, #ff8f3f, #ff6a2b);
+      border-color: transparent;
+    }
+
+    .task-item input:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #2b0c06;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .task-item.done span {
+      opacity: .6;
+      text-decoration: line-through;
+    }
+
+    .bottom-actions {
+      position: sticky;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 18px;
+      margin-top: 8px;
+      background: linear-gradient(180deg, rgba(20,4,4,0), rgba(20,4,4,.9) 28%, rgba(20,4,4,.98) 100%);
+    }
+
+    .action-btn {
+      min-height: 58px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      color: var(--accent-2);
+      background: linear-gradient(180deg, rgba(41,8,7,.92), rgba(26,6,5,.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .action-btn.primary {
+      color: #2e0d06;
+      background: linear-gradient(180deg, #ff9a44 0%, #ff6a2b 100%);
+      border-color: transparent;
+      box-shadow: 0 12px 30px rgba(255,106,43,.2);
+    }
+
+    .tiny-note {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: .8;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 5, 4, 0.95);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      z-index: 100;
+      max-width: min(92vw, 320px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    svg { display: block; }
+
+    @media (max-width: 460px) {
+      body { padding: 10px; }
+      .phone { max-width: 100%; }
+      .screen { padding-inline: 14px; }
+      h1 { font-size: 25px; }
+      .metric .num { font-size: 24px; }
+      .title { font-size: 16px; }
+      .action-btn { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="phone" aria-label="StudioSync mobile interface preview">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="scroll" id="scrollArea">
+          <header class="topbar">
+            <div>
+              <div class="network">IEU : Studio Network</div>
+              <h1>StudioSync</h1>
+            </div>
+            <div class="icons">
+              <button class="icon-btn" data-toast="Bildirimler açıldı" aria-label="Notifications">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3a4 4 0 0 0-4 4v1.1c0 .7-.2 1.39-.57 1.98L6 12.5V14h12v-1.5l-1.43-2.42A4 4 0 0 1 16 8.1V7a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M9.5 18a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="avatar" data-toast="Profil menüsü yakında">EK</button>
+            </div>
+          </header>
+
+          <form class="search" id="searchForm">
+            <button class="search-btn" type="submit" aria-label="Search">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" stroke="var(--accent)" stroke-width="2"/>
+                <path d="M16 16l4.2 4.2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <input id="searchInput" type="text" placeholder="Search tasks, projects..." />
+            <button class="search-btn" type="button" data-toast="Filtre paneli açıldı" aria-label="Filters">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M7 12h10M10 17h4" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <section class="metrics">
+            <button class="metric" data-scroll="#card-1">
+              <div class="num">5</div>
+              <div class="label">Upcoming Tasks</div>
+            </button>
+            <button class="metric" data-scroll="#card-2">
+              <div class="num">3</div>
+              <div class="label">Active Projects</div>
+            </button>
+            <button class="metric" data-scroll="#card-3">
+              <div class="num">7</div>
+              <div class="label">Days to Deadline</div>
+            </button>
+          </section>
+
+          <div class="section-head">
+            <div class="section-title">Current Timelines</div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="in-progress">In Progress</button>
+            <button class="tab" data-filter="milestone">Milestones</button>
+            <button class="tab" data-filter="overdue">Overdue</button>
+          </div>
+
+          <section class="list" id="projectList">
+            <article class="card" id="card-1" data-tags="all in-progress">
+              <div class="card-header">
+                <div class="initials">GD</div>
+                <div class="card-meta">
+                  <div class="title-row">
+                    <div class="title">Game Design Project</div>
+                    <div class="due">Due: Jan 23</div>
+                  </div>
+                  <div class="subtitle">Final submission</div>
+                  <div class="status-row">
+                    <div class="chip">Presentation</div>
+                    <div class="chip">Prototype</div>
+                  </div>
+                  <div class="progress" aria-label="72 percent progress" style="--value:72%"><span></span></div>
+                  <div class="progress-label">72% IN PROGRESS</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" id="card-2" data-tags="all milestone">
+              <div class="card-header">
+                <div class="initials">AR</div>
+                <div class="card-meta">
+                  <div class="title-row">
+                    <div class="title">AR Exhibition Setup</div>
+                    <div class="due">Due: Jan 25</div>
+                  </div>
+                  <div class="subtitle">Prototype build</div>
+                  <div class="status-row">
+                    <div class="chip milestone">MILESTONE</div>
+                    <div class="chip">Fab Lab</div>
+                    <div class="chip">Testing</div>
+                  </div>
+                  <ul class="task-list">
+                    <li class="task-item done"><input type="checkbox" checked /><span>Finalize display dimensions</span></li>
+                    <li class="task-item"><input type="checkbox" /><span>Mount interactive panel</span></li>
+                    <li class="task-item"><input type="checkbox" /><span>Night lighting test</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" id="card-3" data-tags="all overdue">
+              <div class="card-header">
+                <div class="initials">DM</div>
+                <div class="card-meta">
+                  <div class="title-row">
+                    <div class="title">Digital Marketing Campaign</div>
+                    <div class="due">Due: Jan 15</div>
+                  </div>
+                  <div class="subtitle">Content planning</div>
+                  <div class="status-row">
+                    <div class="chip overdue">OVERDUE</div>
+                    <div class="chip">Social Media</div>
+                    <div class="chip">Launch</div>
+                  </div>
+                  <ul class="task-list">
+                    <li class="task-item"><input type="checkbox" /><span>Social Media Strategy</span></li>
+                    <li class="task-item"><input type="checkbox" /><span>Ad Campaign Design</span></li>
+                    <li class="task-item"><input type="checkbox" /><span>SEO Optimization</span></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <div class="bottom-actions">
+            <button class="action-btn primary" id="addTaskBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              Add Task
+            </button>
+            <button class="action-btn" id="calendarBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M7 3.8v3.4M17 3.8v3.4M3.5 9.5h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M8 13h3M8 16.5h3M13 13h3M13 16.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              View Calendar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tiny-note">Kaydırılabilir ve tıklanabilir HTML mockup</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+
+    document.querySelectorAll('[data-toast]').forEach((el) => {
+      el.addEventListener('click', () => showToast(el.dataset.toast));
+    });
+
+    document.querySelectorAll('[data-scroll]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.querySelector(btn.dataset.scroll);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = [...document.querySelectorAll('.card')];
+      if (!q) {
+        cards.forEach(card => card.style.display = 'block');
+        showToast('Tüm projeler gösteriliyor');
+        return;
+      }
+      let found = 0;
+      cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? 'block' : 'none';
+        if (match) found++;
+      });
+      showToast(found ? `${found} sonuç bulundu` : 'Sonuç bulunamadı');
+    });
+
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        cards.forEach(card => {
+          const tags = card.dataset.tags || '';
+          card.style.display = filter === 'all' || tags.includes(filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.task-item input').forEach((checkbox) => {
+      checkbox.addEventListener('change', () => {
+        checkbox.closest('.task-item')?.classList.toggle('done', checkbox.checked);
+        showToast(checkbox.checked ? 'Görev tamamlandı' : 'Görev yeniden açıldı');
+      });
+    });
+
+    document.getElementById('addTaskBtn').addEventListener('click', () => {
+      const list = document.querySelector('#card-3 .task-list');
+      const item = document.createElement('li');
+      item.className = 'task-item';
+      item.innerHTML = '<input type="checkbox" /><span>New custom task</span>';
+      list.appendChild(item);
+      item.querySelector('input').addEventListener('change', () => {
+        item.classList.toggle('done', item.querySelector('input').checked);
+      });
+      document.getElementById('card-3').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Yeni görev eklendi');
+    });
+
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      showToast('Takvim görünümü demo modda');
+    });
+  </script>
+</body>
+</html>
